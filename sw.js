@@ -1,11 +1,11 @@
 // Service Worker: App funktioniert offline (z. B. im Supermarkt-Funkloch).
 // Die Dateiliste (PRECACHE) wird beim Build automatisch eingetragen.
-const VERSION = 'mx65bqai';
+const VERSION = 'mx68nh8v';
 const CACHE = 'family-orga-' + VERSION;
 const OCR_CACHE = 'family-orga-ocr-e50d898969';
-const PRECACHE = ["./","./assets/index-BhTNjOQV.js","./assets/index-CEOHVz72.css","./assets/jspdf.es.min-CEedGhNH.js","./assets/letterPdf-RwQN2FzX.js","./assets/ocr-CeDIpvxV.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./index.html","./manifest.webmanifest"];
+const PRECACHE = ["./","./assets/index-BCUDB94b.css","./assets/index-CCwKXd4Q.js","./assets/jspdf.es.min-BsPWP0Xl.js","./assets/letterPdf-Df1S31Xt.js","./assets/ocr-CeDIpvxV.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./index.html","./manifest.webmanifest"];
 // SHA-256 je Datei (Pfad relativ zur App). Schutz, falls jemand den Zwischenspeicher manipuliert.
-const HASHES = {"/assets/html2canvas.esm-BfxBtG_O.js":"b471b10e16146893cfa97e18fc83cacd3996b63ce527b10dad4b44d232c64884","/assets/index-BhTNjOQV.js":"227cb2f0c11adf92dd1b43430200999cee2337d161c1d52a26900aaa3d87572d","/assets/index-CEOHVz72.css":"6311bf6bd1f7b3911f459725bce3e177d5a5192d6f172beba0e7a617141f868e","/assets/index.es-Bhq_tvry.js":"1ee5ce484dd5b1d454f4574f1b09866de73aa6da243e8dff42a9e21deb8884c8","/assets/jspdf.es.min-CEedGhNH.js":"3d32d17c196381c6ce445d720937f60876bd837bb6ba41e5fcbc3e0400d90bd1","/assets/letterPdf-RwQN2FzX.js":"480f9f0bea75fd93c60aef9f77bd8ea0479bc461643ec3a7506a1e433a83abab","/assets/ocr-CeDIpvxV.js":"e67456fcd7caf1339ba4240e16a8f948b62380df3d31228aab0549fc88cd3b10","/assets/purify.es-BwoZCkIS.js":"0917726fedf3b7ad791784f09f89d85a858d76a6ada18d24aefaeb3c5b94311a","/icons/apple-touch-icon.png":"2a6b7cbb1dadf0d97bb7fe980141191d0d07e95764d90c409dff666bab2a25b5","/icons/icon-192.png":"de944230bc58b0f1b4048353ab12eb15de62ae32c0dab548ce84d31f43bc78d5","/icons/icon-512.png":"f14828236af7df48cae627a4899ac3f461f62c111d071a2a62381a3ee34a2335","/icons/icon-maskable-512.png":"d9a9f61bac653d11e6e6a965e1b0888efaf6a7e9bdb343436e87abb0329b9160","/index.html":"07e10d7f6bfa8bbb70896fdbd321051f5c131e6e1b64d9a88c788a06f5b48b69","/manifest.webmanifest":"0bda864c2c495236a318443b65fa62460b3377a4ccd47ffa09ff66b5fb209d3f","/ocr/core/tesseract-core-lstm.wasm.js":"8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa","/ocr/core/tesseract-core-simd-lstm.wasm.js":"ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf","/ocr/lang/deu.traineddata.gz":"306c4280d0cbed46fbff727486bd43b92730181bae80f56941a091f363bdf28b","/ocr/worker.min.js":"aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc"};
+const HASHES = {"/assets/html2canvas.esm-BfxBtG_O.js":"b471b10e16146893cfa97e18fc83cacd3996b63ce527b10dad4b44d232c64884","/assets/index-BCUDB94b.css":"48feeb12ffecdacb6555dc372c5a15b80f549c72c76c32a4eea8463c80df772f","/assets/index-CCwKXd4Q.js":"3589f1144e5ac0d1c20ed048bef37b68f09fdb693f4c8eea40ef97d5f76093a7","/assets/index.es-CDbZzJuX.js":"f44d31bbb36eabd83545e877727e20f44d76c1b1a358262086150c5df31c56fc","/assets/jspdf.es.min-BsPWP0Xl.js":"085114e5ff079e9324cb1a23c9abded19bfaeb98ee5e23e86525c744b7174367","/assets/letterPdf-Df1S31Xt.js":"db9e2e1227cb083e69acfa4d240bfe60daee4a4b8ed70d44c27680cd4eeaf023","/assets/ocr-CeDIpvxV.js":"e67456fcd7caf1339ba4240e16a8f948b62380df3d31228aab0549fc88cd3b10","/assets/purify.es-BwoZCkIS.js":"0917726fedf3b7ad791784f09f89d85a858d76a6ada18d24aefaeb3c5b94311a","/icons/apple-touch-icon.png":"2a6b7cbb1dadf0d97bb7fe980141191d0d07e95764d90c409dff666bab2a25b5","/icons/icon-192.png":"de944230bc58b0f1b4048353ab12eb15de62ae32c0dab548ce84d31f43bc78d5","/icons/icon-512.png":"f14828236af7df48cae627a4899ac3f461f62c111d071a2a62381a3ee34a2335","/icons/icon-maskable-512.png":"d9a9f61bac653d11e6e6a965e1b0888efaf6a7e9bdb343436e87abb0329b9160","/index.html":"4ebd96ed7f30b3bccdcfb0de272373e347f87f48a7c297e9e724ee9c21097abf","/manifest.webmanifest":"0bda864c2c495236a318443b65fa62460b3377a4ccd47ffa09ff66b5fb209d3f","/ocr/core/tesseract-core-lstm.wasm.js":"8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa","/ocr/core/tesseract-core-simd-lstm.wasm.js":"ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf","/ocr/lang/deu.traineddata.gz":"306c4280d0cbed46fbff727486bd43b92730181bae80f56941a091f363bdf28b","/ocr/worker.min.js":"aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc"};
 // true nur auf der alten Adresse: dort keine Benachrichtigungen mehr (sonst kommt alles doppelt)
 const RETIRED = false;
 const retirePush = () => self.registration.pushManager.getSubscription().then((s) => s && s.unsubscribe()).catch(() => {});
@@ -179,12 +179,13 @@ self.addEventListener('notificationclick', (e) => {
   const title = e.notification.title || '';
   const kids = /^(⏳|🤫|🟢|😴|☀️|📵|🌙|💬)/u.test(title) && !/Morgenbriefing/.test(title);
   const offers = /^🏷/u.test(title); // Prospekt-Wecker → Angebote öffnen
+  const areas = /^(💊|⏰|🔁|📦)/u.test(title); // Erinnerung aus einem Bereich → Bereiche
   const help = e.notification.data?.help || helpFor(title);
   const direct = e.action === 'help' && help;
-  const hash = offers ? '#angebote' : direct ? `#hilfe=${help}` : help ? `#kinder&hilfe=${help}` : kids ? '#kinder' : '';
+  const hash = areas ? '#bereiche' : offers ? '#angebote' : direct ? `#hilfe=${help}` : help ? `#kinder&hilfe=${help}` : kids ? '#kinder' : '';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
     const c = list.find((w) => w.url.startsWith(self.registration.scope));
-    if (c) { if (offers) c.postMessage({ open: 'offers' }); else if (kids || help) c.postMessage({ open: 'kids', help, soft: !direct }); return c.focus(); }
+    if (c) { if (areas) c.postMessage({ open: 'areas' }); else if (offers) c.postMessage({ open: 'offers' }); else if (kids || help) c.postMessage({ open: 'kids', help, soft: !direct }); return c.focus(); }
     return self.clients.openWindow(self.registration.scope + hash);
   }));
 });
