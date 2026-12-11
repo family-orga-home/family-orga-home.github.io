@@ -1,11 +1,11 @@
 // Service Worker: App funktioniert offline (z. B. im Supermarkt-Funkloch).
 // Die Dateiliste (PRECACHE) wird beim Build automatisch eingetragen.
-const VERSION = 'mxjhdn4w';
+const VERSION = 'mxjid68z';
 const CACHE = 'family-orga-' + VERSION;
 const OCR_CACHE = 'family-orga-ocr-e50d898969';
-const PRECACHE = ["./","./assets/index-CLTwhRyx.js","./assets/index-v0HGLXyj.css","./assets/jspdf.es.min-Dh0MaqVA.js","./assets/letterPdf-IQw2EuGA.js","./assets/ocr-CeDIpvxV.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./index.html","./manifest.webmanifest"];
+const PRECACHE = ["./","./assets/index-Co2hGjVN.js","./assets/index-v0HGLXyj.css","./assets/jspdf.es.min-BgeGqR18.js","./assets/letterPdf-BgZFUNuy.js","./assets/ocr-CeDIpvxV.js","./icons/apple-touch-icon.png","./icons/badge-96.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./index.html","./manifest.webmanifest"];
 // SHA-256 je Datei (Pfad relativ zur App). Schutz, falls jemand den Zwischenspeicher manipuliert.
-const HASHES = {"/assets/html2canvas.esm-BfxBtG_O.js":"b471b10e16146893cfa97e18fc83cacd3996b63ce527b10dad4b44d232c64884","/assets/index-CLTwhRyx.js":"739f7f3f1d4e9a65470ded607b0305482ad22a5d63b1aa364af3c4bd311fb1a8","/assets/index-v0HGLXyj.css":"868360834e845138d8429e47dd00ee60fc596bb9669206d2b685b5d5db1f83e5","/assets/index.es-BC7qxCNy.js":"9a61609a57cedc9d63b54817878da2a642554b023a30bee434607c9f08800105","/assets/jspdf.es.min-Dh0MaqVA.js":"cedb1b6608f83bbf168a02e80f4de5bb5b19a63739bc74d3fccf4675710b450a","/assets/letterPdf-IQw2EuGA.js":"4071e18e5745c22d0d736c097348ea1c37e537d94d7ca8ed0dc68ccd2eb4ce42","/assets/ocr-CeDIpvxV.js":"e67456fcd7caf1339ba4240e16a8f948b62380df3d31228aab0549fc88cd3b10","/assets/purify.es-BwoZCkIS.js":"0917726fedf3b7ad791784f09f89d85a858d76a6ada18d24aefaeb3c5b94311a","/icons/apple-touch-icon.png":"2a6b7cbb1dadf0d97bb7fe980141191d0d07e95764d90c409dff666bab2a25b5","/icons/icon-192.png":"de944230bc58b0f1b4048353ab12eb15de62ae32c0dab548ce84d31f43bc78d5","/icons/icon-512.png":"f14828236af7df48cae627a4899ac3f461f62c111d071a2a62381a3ee34a2335","/icons/icon-maskable-512.png":"d9a9f61bac653d11e6e6a965e1b0888efaf6a7e9bdb343436e87abb0329b9160","/index.html":"6710d9bfeebfdbff8a5fe133ce772539482997802dda1f2834e394983a8a7736","/manifest.webmanifest":"0bda864c2c495236a318443b65fa62460b3377a4ccd47ffa09ff66b5fb209d3f","/ocr/core/tesseract-core-lstm.wasm.js":"8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa","/ocr/core/tesseract-core-simd-lstm.wasm.js":"ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf","/ocr/lang/deu.traineddata.gz":"306c4280d0cbed46fbff727486bd43b92730181bae80f56941a091f363bdf28b","/ocr/worker.min.js":"aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc"};
+const HASHES = {"/assets/html2canvas.esm-BfxBtG_O.js":"b471b10e16146893cfa97e18fc83cacd3996b63ce527b10dad4b44d232c64884","/assets/index-Co2hGjVN.js":"22f986a1c40b5ed39944c3e3c685bfbae630d7fcc724987398c2dee55ab8b4a2","/assets/index-v0HGLXyj.css":"868360834e845138d8429e47dd00ee60fc596bb9669206d2b685b5d5db1f83e5","/assets/index.es-yJDrCleQ.js":"84dadba2e6ca4a81458f41c8d8bdf9b0a92d6d6d6214c1b10ae10cb4ecebf892","/assets/jspdf.es.min-BgeGqR18.js":"1d5e97d4a97700e97d0ce5d64e94898f4a064e70fcb41026a3bf8bfbf8219267","/assets/letterPdf-BgZFUNuy.js":"520db5e40e0ac202c24a504556a771b45dafac051415fc4e4f3b4c61a24d142d","/assets/ocr-CeDIpvxV.js":"e67456fcd7caf1339ba4240e16a8f948b62380df3d31228aab0549fc88cd3b10","/assets/purify.es-BwoZCkIS.js":"0917726fedf3b7ad791784f09f89d85a858d76a6ada18d24aefaeb3c5b94311a","/icons/apple-touch-icon.png":"2a6b7cbb1dadf0d97bb7fe980141191d0d07e95764d90c409dff666bab2a25b5","/icons/badge-96.png":"1ccd8f618e9f56a69c5b9f6a9435223a1495006f386f310952a1efb7236d8c30","/icons/icon-192.png":"de944230bc58b0f1b4048353ab12eb15de62ae32c0dab548ce84d31f43bc78d5","/icons/icon-512.png":"f14828236af7df48cae627a4899ac3f461f62c111d071a2a62381a3ee34a2335","/icons/icon-maskable-512.png":"d9a9f61bac653d11e6e6a965e1b0888efaf6a7e9bdb343436e87abb0329b9160","/index.html":"de70e939e006d676717b6d0458669bd38132a7d7e500296c5a6460b2e598d04e","/manifest.webmanifest":"0bda864c2c495236a318443b65fa62460b3377a4ccd47ffa09ff66b5fb209d3f","/ocr/core/tesseract-core-lstm.wasm.js":"8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa","/ocr/core/tesseract-core-simd-lstm.wasm.js":"ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf","/ocr/lang/deu.traineddata.gz":"306c4280d0cbed46fbff727486bd43b92730181bae80f56941a091f363bdf28b","/ocr/worker.min.js":"aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc"};
 // true nur auf der alten Adresse: dort keine Benachrichtigungen mehr (sonst kommt alles doppelt)
 const RETIRED = false;
 const retirePush = () => self.registration.pushManager.getSubscription().then((s) => s && s.unsubscribe()).catch(() => {});
@@ -124,11 +124,13 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'Family Orga', body: e.data && e.data.text() }; }
   const icon = new URL('icons/icon-192.png', self.registration.scope).href;
+  // Statusleiste (Android): nur einfarbig mit durchsichtigem Grund – sonst erscheint ein weißes Quadrat
+  const badge = new URL('icons/badge-96.png', self.registration.scope).href;
   e.waitUntil((async () => {
     if (RETIRED) {
       // Eine Meldung muss angezeigt werden – einmalig der Umzugshinweis, danach ist dieses Abo weg
       await retirePush();
-      await self.registration.showNotification('🏠 Family Orga ist umgezogen', { body: 'Diese alte App bekommt keine Meldungen mehr. Bitte die neue Family Orga benutzen.', tag: 'umzug', icon, data: { url: self.registration.scope } });
+      await self.registration.showNotification('🏠 Family Orga ist umgezogen', { body: 'Diese alte App bekommt keine Meldungen mehr. Bitte die neue Family Orga benutzen.', icon, badge, tag: 'umzug', icon, data: { url: self.registration.scope } });
       return;
     }
     let title = String(d.title || 'Family Orga'), body = String(d.body || ''), sealed = false;
@@ -142,7 +144,7 @@ self.addEventListener('push', (e) => {
     // Jetzt-Hilfe: zu welcher Lage passt die Meldung? (Android zeigt dann zwei Knöpfe)
     const help = helpFor(title);
     const full = {
-      body, tag: day ? 'tagesablauf' : d.tag || 'family-orga', renotify: true, icon, badge: icon,
+      body, tag: day ? 'tagesablauf' : d.tag || 'family-orga', renotify: true, icon, badge,
       vibrate: day ? [300, 150, 300, 150, 600] : [200, 100, 200], data: { url: self.registration.scope, help },
       ...(help ? { actions: [{ action: 'ok', title: '✅ Klappt' }, { action: 'help', title: '😤 Klappt nicht' }] } : {}),
     };
@@ -155,7 +157,7 @@ self.addEventListener('push', (e) => {
       await logPush({ kind, sealed, shown: true });
     } catch (err) {
       // Manche Browser lehnen einzelne Optionen ab → einfach nur Titel + Text
-      try { await self.registration.showNotification(title, { body }); await logPush({ kind, sealed, shown: true, simple: true, error: String(err).slice(0, 120) }); }
+      try { await self.registration.showNotification(title, { body, icon, badge }); await logPush({ kind, sealed, shown: true, simple: true, error: String(err).slice(0, 120) }); }
       catch (err2) { await logPush({ kind, sealed, shown: false, error: String(err2).slice(0, 120) }); }
     }
   })());
